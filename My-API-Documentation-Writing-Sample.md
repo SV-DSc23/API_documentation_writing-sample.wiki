@@ -2,55 +2,66 @@
 
 **Domain:** Software Networking / IoT  
 **Version:** 1.1  
+**Last Updated:** April 18, 2025  
 **Base URL:** `https://api.iotnetwork.com/v1`
 
 ---
 
 ## 1. Overview
 
-This RESTful API enables secure and scalable management of IoT devices.  
-Common use cases:
-- Register and configure edge devices
-- Fetch device health and telemetry
-- Update firmware/configs
-- Manage device lifecycle
+The IoT Device Management API enables secure and scalable management of devices in an IoT network.
+
+**Common Use Cases:**
+- Remotely register and configure edge devices
+- Fetch device health and telemetry data
+- Update firmware or operational parameters
+- Manage the device lifecycle from provisioning to decommissioning
 
 ---
 
 ## 2. Authentication
 
-Use Bearer token in the header:
+This API uses **Bearer Token Authentication**. All requests require an `Authorization` header with a valid token.
 
----
 
-Authorization: Bearer
+## 3. How to Get an Access Token (OAuth2-Compatible)
 
-## 3. Get Access Token (OAuth2-Compatible)
+You need to generate a bearer token before accessing any functionality of the API.
 
-```http
+**Token Endpoint:**  
+`https://auth.iotnetwork.com/token`
+
+### Request (Using client credentials grant):
+
 POST /token
+Host: auth.iotnetwork.com
 Content-Type: application/x-www-form-urlencoded
 
 grant_type=client_credentials&
 client_id=YOUR_CLIENT_ID&
 client_secret=YOUR_CLIENT_SECRET
 
-
-**Response:**
+### Response:
+```json
 {
   "access_token": "your_token_here",
   "token_type": "Bearer",
   "expires_in": 3600
-}
-
-## 4. API Endpoints
 
 **Register a Device**
 
 POST /devices
 
+Registers a new IoT device with metadata and configuration parameters.
+
+**Request Headers:**
+
+Authorization: Bearer <your-access-token>
+Content-Type: application/json
+
+**Request Body:**
 {
-  "deviceId": "sensor-001",
+ "deviceId": "sensor-001",
   "type": "temperature-sensor",
   "location": "Plant 2 - Zone A",
   "config": {
@@ -59,21 +70,22 @@ POST /devices
   }
 }
 
-**Status code: 201 Created**
+**Response (201 Created):**
 
-{
   "message": "Device registered successfully",
   "deviceId": "sensor-001"
-}
 
 **List All Devices**
 
 GET /devices
 
-**Status code: 200 OK**
+**Request Headers:**
 
-[
-  {
+Authorization: Bearer <your-access-token>
+
+**Response (200 OK):**
+ 
+{
     "deviceId": "sensor-001",
     "type": "temperature-sensor",
     "status": "active"
@@ -83,15 +95,15 @@ GET /devices
     "type": "valve-controller",
     "status": "offline"
   }
-]
 
 **Get Device Details**
 
-GET /devices/{id}
+GET /devices/sensor-001
+Authorization: Bearer <your-access-token>
 
-**Status code: 200 OK**
 
-{
+**Response:**
+
   "deviceId": "sensor-001",
   "type": "temperature-sensor",
   "location": "Plant 2 - Zone A",
@@ -100,34 +112,39 @@ GET /devices/{id}
     "samplingRate": "5s",
     "threshold": 75
   }
-}
 
-**Update Configuration**
+**Update Device Configuration**
 
 PUT /devices/{id}
 
-Request:
+**Request Headers:**
 
+Authorization: Bearer <your-access-token>
+Content-Type: application/json
+
+**Request Body:**
 {
   "config": {
     "samplingRate": "10s",
     "threshold": 80
   }
+
 }
 
-**Status code: 200 OK**
+**Response:**
 
-{
   "message": "Configuration updated"
-}
 
 **Delete a Device**
 
 DELETE /devices/{id}
 
-**Status code: 200 OK**
-***
+**Request Example:**
 
+DELETE /devices/sensor-001
+Authorization: Bearer <your-access-token>
+
+**Response:**
 
 {
   "message": "Device deleted"
@@ -135,21 +152,14 @@ DELETE /devices/{id}
 
 ## 5. Error Codes
 
-Status
-Description
-200
-OK
-201
-Created
-400
-Bad Request
-401
-Unauthorized
-404
-Not Found
-500
-Internal Server Error
-
+Status Code | Description
+-- | --
+200 | OK
+201 | Created
+400 | Bad Request (e.g., missing fields)
+401 | Unauthorized (invalid/missing token)
+404 | Device Not Found
+500 | Internal Server Error
 
 ## 6. Code Samples
 
@@ -158,15 +168,17 @@ Internal Server Error
 curl -X GET https://api.iotnetwork.com/v1/devices \
   -H "Authorization: Bearer your_token_here"
 
-**Python**
+**Python (using requests)**
 
-**import requests**
+import requests
 
 headers = {"Authorization": "Bearer your_token_here"}
 res = requests.get("https://api.iotnetwork.com/v1/devices", headers=headers)
 print(res.json())
 
+
 ## 7. Rate Limits & Support
-	•	1000 requests/day per token
-	•	Contact: support@iotnetwork.com
+	•	Rate Limit: 1000 requests per day per token
+	•	Support: Contact [support@iotnetwork.com](mailto:support@iotnetwork.com)
+
 
