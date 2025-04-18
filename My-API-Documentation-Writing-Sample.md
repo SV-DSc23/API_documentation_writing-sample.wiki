@@ -36,16 +36,16 @@ client_id=YOUR_CLIENT_ID&
 client_secret=YOUR_CLIENT_SECRET
 
 
-Response:
+**Response:**
 {
   "access_token": "your_token_here",
   "token_type": "Bearer",
   "expires_in": 3600
 }
 
-4. API Endpoints
+## 4. API Endpoints
 
-Register a Device
+**Register a Device**
 
 POST /devices
 
@@ -59,18 +59,18 @@ POST /devices
   }
 }
 
-201 Created
+**Status code: 201 Created**
 
 {
   "message": "Device registered successfully",
   "deviceId": "sensor-001"
 }
 
-List All Devices
+**List All Devices**
 
 GET /devices
 
-200 OK
+**Status code: 200 OK**
 
 [
   {
@@ -85,11 +85,11 @@ GET /devices
   }
 ]
 
-Get Device Details
+**Get Device Details**
 
 GET /devices/{id}
 
-200 OK
+**Status code: 200 OK**
 
 {
   "deviceId": "sensor-001",
@@ -102,7 +102,7 @@ GET /devices/{id}
   }
 }
 
-Update Configuration
+**Update Configuration**
 
 PUT /devices/{id}
 
@@ -115,23 +115,25 @@ Request:
   }
 }
 
-200 OK
+**Status code: 200 OK**
 
 {
   "message": "Configuration updated"
 }
 
-Delete a Device
+**Delete a Device**
 
 DELETE /devices/{id}
 
-200 OK
+**Status code: 200 OK**
+***
+
 
 {
   "message": "Device deleted"
 }
 
-5. Error Codes
+## 5. Error Codes
 
 Status
 Description
@@ -149,22 +151,22 @@ Not Found
 Internal Server Error
 
 
-6. Code Samples
+## 6. Code Samples
 
-cURL
+**cURL**
 
 curl -X GET https://api.iotnetwork.com/v1/devices \
   -H "Authorization: Bearer your_token_here"
 
-Python
+**Python**
 
-import requests
+**import requests**
 
 headers = {"Authorization": "Bearer your_token_here"}
 res = requests.get("https://api.iotnetwork.com/v1/devices", headers=headers)
 print(res.json())
 
-7. Rate Limits & Support
+## 7. Rate Limits & Support
 	•	1000 requests/day per token
 	•	Contact: support@iotnetwork.com
 
