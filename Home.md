@@ -1,1 +1,1 @@
-Welcome to the API_documentation_writing-sample wiki!
+Welcome to the API documentation writing-sample wiki!
