@@ -1,4 +1,3 @@
-# IoT Device Management API Documentation
 
 **Domain:** Software Networking / IoT  
 **Version:** 1.1  
