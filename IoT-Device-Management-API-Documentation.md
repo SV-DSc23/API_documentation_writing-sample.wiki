@@ -1,6 +1,6 @@
 
 **Domain:** Software Networking / IoT  
-**Version:** 1.1  
+**Version:** 01.00.0  
 **Last Updated:** April 18, 2025  
 **Base URL:** `https://api.iotnetwork.com/v1`
 
@@ -8,26 +8,26 @@
 
 ## 1. Overview
 
-The IoT Device Management API enables secure and scalable management of devices in an IoT network.
+> The IoT Device Management API enables secure and scalable management of devices in an IoT network.
 
 **Common Use Cases**
 
-- Remotely register and configure edge devices
-- Fetch device health and telemetry data
-- Update firmware or operational parameters
-- Manage the device lifecycle from provisioning to decommissioning
+* Remotely register and configure edge devices
+* Fetch device health and telemetry data
+* Update firmware or operational parameters
+* Manage the device lifecycle from provisioning to decommissioning
 
 ---
 
 ## 2. Authentication
 
 * This API uses Bearer Token Authentication.
-* All requests require an `Authorization` header with a valid token.
+* All requests must include an Authorization header with a valid bearer token.
 
 
-## 3. How to Get an Access Token (OAuth2-Compatible)
+## 3. Getting an Access Token (OAuth2-Compatible)
 
-You need to generate a bearer token before accessing any functionality of the API.
+> You need to generate a bearer token before accessing any functionality of the API.
 
 
 **Token Endpoint** 
@@ -65,16 +65,16 @@ You need to generate a bearer token before accessing any functionality of the AP
 ## 4. API Endpoints
 
 
-### Register a Device
+### Registering a Device
 
 `POST /devices`
 
-Registers a new IoT device with metadata and configuration parameters.
+> Registers a new IoT device with metadata and configuration parameters.
 
 
 **Request Headers**
 
-`Authorization: Bearer <your-access-token>`
+`Authorization: Bearer <your_token_here>`
 
 `Content-Type: application/json`
 
@@ -111,7 +111,7 @@ Registers a new IoT device with metadata and configuration parameters.
 
 **Request Headers**
 
-`Authorization: Bearer <your-access-token>`
+`Authorization: Bearer <your_token_here>`
 
 
 **Response (200 OK)**
@@ -129,14 +129,14 @@ Registers a new IoT device with metadata and configuration parameters.
 `}`
 
 
-### Get Device Details
+### Getting Device Details
 
 
 **Example Request**
 
 `GET /devices/sensor-001`
 
-`Authorization: Bearer <your-access-token>`
+`Authorization: Bearer <your_token_here>`
 
 
 **Response**
@@ -166,7 +166,7 @@ Registers a new IoT device with metadata and configuration parameters.
 
 **Request Headers**
 
-`Authorization: Bearer <your-access-token>`
+`Authorization: Bearer <your_token_here>`
 
 `Content-Type: application/json`
 
@@ -194,14 +194,14 @@ Registers a new IoT device with metadata and configuration parameters.
 
 `DELETE /devices/{id}`
 
-`Deactivates and removes a device from the registry.`
+> Deactivates and removes the specified device from the registry.
 
 
 **Request Example**
 
 `DELETE /devices/sensor-001`
 
-`Authorization: Bearer <your-access-token>`
+`Authorization: Bearer <your_token_here>`
 
 
 **Response**
