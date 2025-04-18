@@ -52,7 +52,7 @@ client_secret=YOUR_CLIENT_SECRET
 
 ## 4. API Endpoints
 
-**Register a Device**
+### Register a Device
 
 POST /devices
 
@@ -79,7 +79,7 @@ Content-Type: application/json
   "message": "Device registered successfully",
   "deviceId": "sensor-001"
 
-**List All Devices**
+### List All Devices
 
 GET /devices
 
@@ -100,11 +100,12 @@ Authorization: Bearer <your-access-token>
     "status": "offline"
   }
 
-**Get Device Details**
+### Get Device Details
+
+**Example Request:**
 
 GET /devices/sensor-001
 Authorization: Bearer <your-access-token>
-
 
 **Response:**
 
@@ -117,7 +118,7 @@ Authorization: Bearer <your-access-token>
     "threshold": 75
   }
 
-**Update Device Configuration**
+### Update Device Configuration
 
 PUT /devices/{id}
 
@@ -141,7 +142,7 @@ Content-Type: application/json
  "message": "Configuration updated"
 }
 
-**Delete a Device**
+### Delete a Device
 
 DELETE /devices/{id}
 Deactivates and removes a device from the registry.
@@ -170,11 +171,11 @@ Status Code | Description
 
 ## 6. Code Samples
 
-**cURL**
+### cURL
 
 curl -X GET https://api.iotnetwork.com/v1/devices -H "Authorization: Bearer your_token_here"
 
-**Python (using requests)**
+### Python (using requests)
 
 import requests
 
@@ -184,7 +185,7 @@ print(res.json())
 
 
 ## 7. Rate Limits & Support
-	•	Rate Limit: 1000 requests per day per token
-	•	Support: Contact [support@iotnetwork.com](mailto:support@iotnetwork.com)
+* Rate Limit: 1000 requests per day per token
+* Support: Contact [support@iotnetwork.com](mailto:support@iotnetwork.com)
 
 
