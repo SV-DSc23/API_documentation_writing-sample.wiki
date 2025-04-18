@@ -5,7 +5,7 @@
 **Base URL:** `https://api.iotnetwork.com/v1`
 
 
-## 1. Overview
+## Overview
 
 > The IoT device management API enables secure and scalable management of devices in an IoT network.
 
@@ -17,7 +17,7 @@
 * Manage the device lifecycle from provisioning to decommissioning
 
 
-## 2. Getting started
+## Getting started
 
 ### API Key and Secret
 
@@ -48,13 +48,13 @@ To use this feature, you must have:
 > Use the generated key and secret to request an access token as shown in the next section.
 
 
-## 3. Authentication
+## Authentication
 
 * This API uses bearer token authentication.
 * All requests must include an authorization header with a valid bearer token.
 
 
-## 4. Getting an access token (OAuth2-Compatible)
+## Getting an access token (OAuth2-Compatible)
 
 > You need to generate a bearer token before accessing any functionality of the API.
 
@@ -91,7 +91,7 @@ To use this feature, you must have:
 
 `}`
 
-## 5. API Endpoints
+## API Endpoints
 
 
 ### Registering a device
@@ -240,7 +240,7 @@ To use this feature, you must have:
 `}`
 
 
-## 6. Error codes
+## Error codes
 
 Status Code | Description
 -- | --
@@ -252,7 +252,7 @@ Status Code | Description
 500 | Internal Server Error
 
 
-## 7. Code samples
+## Code samples
 
 ### cURL
 
@@ -270,7 +270,7 @@ Status Code | Description
 `print(res.json())`
 
 
-## 8. Rate limits and support
+## Rate limits and support
 
 * Rate Limit: 1000 requests per day per token
 * Support: contact [support@iotnetwork.com](mailto:support@iotnetwork.com)
