@@ -48,6 +48,8 @@ client_secret=YOUR_CLIENT_SECRET
   "token_type": "Bearer",
   "expires_in": 3600
 
+## 4. API Endpoints
+
 **Register a Device**
 
 POST /devices
