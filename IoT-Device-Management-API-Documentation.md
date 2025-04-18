@@ -1,14 +1,13 @@
 
-**Domain:** Software Networking / IoT  
+**Domain:** Software networking / IoT  
 **Version:** 01.00.0  
 **Last Updated:** April 18, 2025  
 **Base URL:** `https://api.iotnetwork.com/v1`
 
----
 
 ## 1. Overview
 
-> The IoT Device Management API enables secure and scalable management of devices in an IoT network.
+> The IoT device management API enables secure and scalable management of devices in an IoT network.
 
 **Common Use Cases**
 
@@ -17,15 +16,45 @@
 * Update firmware or operational parameters
 * Manage the device lifecycle from provisioning to decommissioning
 
----
 
-## 2. Authentication
+## 2. Getting started
 
-* This API uses Bearer Token Authentication.
-* All requests must include an Authorization header with a valid bearer token.
+### API Key and Secret
+
+> To access the IoT device management API, you need to generate an API key and secret from your user dashboard. This key pair is tied to your user account and grants access based on your assigned role permissions. These credentials are used to obtain an OAuth 2.0 bearer token for authorized API access.
+
+> Generating a new API key invalidates the previous API key.
 
 
-## 3. Getting an Access Token (OAuth2-Compatible)
+### Prerequisites
+
+To use this feature, you must have:
+* A registered account with the IoT device management platform
+* Appropriate user role permissions to generate API credentials.
+
+
+### Instructions
+
+1. Log in to your IoT Device Management dashboard.
+2. Click **username** in the top-right corner.
+3. Select **API Access** from the dropdown menu.
+4. Click **Generate API Key**.
+>  Note: If you already have an active key, then the button displays **Generate New API Key**.
+5. Make a note of the key and secret as you will not be able to retrieve them again after you close the page.
+
+
+### Using the API key and secret
+
+> Use the generated key and secret to request an access token as shown in the next section.
+
+
+## 3. Authentication
+
+* This API uses bearer token authentication.
+* All requests must include an authorization header with a valid bearer token.
+
+
+## 4. Getting an access token (OAuth2-Compatible)
 
 > You need to generate a bearer token before accessing any functionality of the API.
 
@@ -35,7 +64,7 @@
 `https://auth.iotnetwork.com/token`
 
 
-### Request (Using client credentials grant)
+### Request (using client credentials grant)
 
 `POST /token`
 
@@ -62,24 +91,24 @@
 
 `}`
 
-## 4. API Endpoints
+## 5. API Endpoints
 
 
-### Registering a Device
+### Registering a device
 
 `POST /devices`
 
 > Registers a new IoT device with metadata and configuration parameters.
 
 
-**Request Headers**
+**Request headers**
 
 `Authorization: Bearer <your_token_here>`
 
 `Content-Type: application/json`
 
 
-**Request Body**
+**Request body**
 
 `{`
   
@@ -97,19 +126,19 @@
 `}`
 
 
-**Response (201 Created)**
+**Response (201 created)**
 
 `"message": "Device registered successfully",`
 
 `"deviceId": "sensor-001"`
 
 
-### List All Devices
+### Listing all devices
 
 `GET /devices`
 
 
-**Request Headers**
+**Request headers**
 
 `Authorization: Bearer <your_token_here>`
 
@@ -129,10 +158,10 @@
 `}`
 
 
-### Getting Device Details
+### Getting device details
 
 
-**Example Request**
+**Example request**
 
 `GET /devices/sensor-001`
 
@@ -159,19 +188,19 @@
 `}`
 
 
-### Update Device Configuration
+### Update device configuration
 
 `PUT /devices/{id}`
 
 
-**Request Headers**
+**Request headers**
 
 `Authorization: Bearer <your_token_here>`
 
 `Content-Type: application/json`
 
 
-**Request Body**
+**Request body**
  
 `{`
   
@@ -190,14 +219,14 @@
 `}`
 
 
-### Delete a Device
+### Delete a device
 
 `DELETE /devices/{id}`
 
 > Deactivates and removes the specified device from the registry.
 
 
-**Request Example**
+**Request example**
 
 `DELETE /devices/sensor-001`
 
@@ -211,7 +240,7 @@
 `}`
 
 
-## 5. Error Codes
+## 6. Error codes
 
 Status Code | Description
 -- | --
@@ -223,7 +252,7 @@ Status Code | Description
 500 | Internal Server Error
 
 
-## 6. Code Samples
+## 7. Code samples
 
 ### cURL
 
@@ -241,7 +270,7 @@ Status Code | Description
 `print(res.json())`
 
 
-## 7. Rate Limits & Support
+## 8. Rate limits and support
 
 * Rate Limit: 1000 requests per day per token
-* Support: Contact [support@iotnetwork.com](mailto:support@iotnetwork.com)
+* Support: contact [support@iotnetwork.com](mailto:support@iotnetwork.com)
