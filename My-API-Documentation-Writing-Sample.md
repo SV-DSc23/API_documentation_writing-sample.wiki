@@ -28,7 +28,8 @@ This API uses **Bearer Token Authentication**. All requests require an `Authoriz
 
 You need to generate a bearer token before accessing any functionality of the API.
 
-**Token Endpoint:**  
+**Token Endpoint:** 
+ 
 `https://auth.iotnetwork.com/token`
 
 ### Request (Using client credentials grant):
@@ -47,6 +48,7 @@ client_secret=YOUR_CLIENT_SECRET
   "access_token": "your_token_here",
   "token_type": "Bearer",
   "expires_in": 3600
+}
 
 ## 4. API Endpoints
 
@@ -135,11 +137,14 @@ Content-Type: application/json
 
 **Response:**
 
-  "message": "Configuration updated"
+ {
+ "message": "Configuration updated"
+}
 
 **Delete a Device**
 
 DELETE /devices/{id}
+Deactivates and removes a device from the registry.
 
 **Request Example:**
 
@@ -167,8 +172,7 @@ Status Code | Description
 
 **cURL**
 
-curl -X GET https://api.iotnetwork.com/v1/devices \
-  -H "Authorization: Bearer your_token_here"
+curl -X GET https://api.iotnetwork.com/v1/devices -H "Authorization: Bearer your_token_here"
 
 **Python (using requests)**
 
